@@ -1,0 +1,30 @@
+/* Barras de desplazamiento (vertical y horizontal) con el estilo de cada parte del sitio */
+html{scrollbar-width:thin;scrollbar-color:var(--teal) var(--surface-2)}
+*{scrollbar-width:thin;scrollbar-color:var(--teal) var(--surface-2)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--surface-2);border-radius:99px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--teal),var(--green));border-radius:99px;border:3px solid var(--surface-2);min-height:44px;min-width:44px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--navy),var(--teal))}
+::-webkit-scrollbar-thumb:horizontal{background:linear-gradient(90deg,var(--teal),var(--green))}
+::-webkit-scrollbar-corner{background:var(--surface-2)}
+
+/* Neón Beat: tubo de neón rosa y cian sobre fondo morado */
+html:has(body[data-app="musica"]),.mx *{scrollbar-color:#ff3fd8 #12052f}
+html:has(body[data-app="musica"])::-webkit-scrollbar-track,.mx ::-webkit-scrollbar-track{background:#12052f;border-radius:99px;box-shadow:inset 0 0 6px #000}
+html:has(body[data-app="musica"])::-webkit-scrollbar-thumb,.mx ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ff3fd8,#a06bff 50%,#27f3ff);border:3px solid #12052f;border-radius:99px}
+html:has(body[data-app="musica"])::-webkit-scrollbar-thumb:hover,.mx ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffe14d,#ff3fd8)}
+html:has(body[data-app="musica"])::-webkit-scrollbar-thumb:horizontal,.mx ::-webkit-scrollbar-thumb:horizontal{background:linear-gradient(90deg,#ff3fd8,#a06bff 50%,#27f3ff)}
+html:has(body[data-app="musica"])::-webkit-scrollbar-corner,.mx ::-webkit-scrollbar-corner{background:#12052f}
+
+/* Gestor Juchari: regla de libro contable, tinta azul sobre papel */
+html:has(body[data-app="gestor"]),.gx *{scrollbar-color:#1f3a5f #e4d9bd}
+html:has(body[data-app="gestor"])::-webkit-scrollbar-track,.gx ::-webkit-scrollbar-track{background:#e4d9bd;border-radius:3px;box-shadow:inset 0 0 0 1px #d8c9a8}
+html:has(body[data-app="gestor"])::-webkit-scrollbar-thumb,.gx ::-webkit-scrollbar-thumb{background:#1f3a5f;border:3px solid #e4d9bd;border-radius:3px}
+html:has(body[data-app="gestor"])::-webkit-scrollbar-thumb:hover,.gx ::-webkit-scrollbar-thumb:hover{background:#a8321f}
+html:has(body[data-app="gestor"])::-webkit-scrollbar-corner,.gx ::-webkit-scrollbar-corner{background:#e4d9bd}
+
+/* Indicador de avance de lectura de la página (barra fina arriba) */
+.readbar{position:fixed;inset:0 0 auto 0;height:3px;z-index:2000;background:transparent;pointer-events:none}
+.readbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--orange))}
+body[data-app="musica"] .readbar i{background:linear-gradient(90deg,#ff3fd8,#27f3ff);box-shadow:0 0 8px #ff3fd8}
+body[data-app="gestor"] .readbar i{background:#a8321f}

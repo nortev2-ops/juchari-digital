@@ -1,0 +1,20 @@
+/* Plan gratis/Pro simulado (comparte base; cada app lo tiñe con sus variables) */
+.jd-plan-chip{font:600 .78rem/1 system-ui,sans-serif;min-height:36px;padding:.35rem .8rem;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+.jd-plan-chip.pro{background:var(--plan-on,#1C805A);border-color:var(--plan-on,#1C805A);color:#fff}
+.jd-plan-chip:hover{filter:brightness(1.12)}
+.jd-plan-col{border:2px solid var(--plan-line,#8884);border-radius:10px;padding:1rem;height:100%}
+.jd-plan-col.on{border-color:var(--plan-on,#1C805A);box-shadow:0 0 0 2px var(--plan-on,#1C805A) inset}
+.jd-plan-col h3{font-size:1.05rem;margin:0 0 .25rem}
+.jd-plan-price{font-size:1.4rem;font-weight:700;margin:0 0 .5rem}.jd-plan-price small{font-size:.75rem;font-weight:400;opacity:.8}
+.jd-plan-col ul{margin:0;padding-left:1.1rem;font-size:.92rem}.jd-plan-col li{margin:.25rem 0}
+.jd-plan-why{font-weight:600}.jd-plan-why:empty{display:none}
+.jd-plan-note{font-size:.82rem;opacity:.85;margin:1rem 0 0}
+.jd-lock{display:inline-block;font-size:.8em;margin-left:.35rem;opacity:.9}
+.mx-top .jd-plan-chip{--plan-on:#0f8a5f;color:var(--cyan,#3ff);margin-left:auto}
+.gx-top .jd-plan-chip{color:#fff;margin-left:auto}.gx-top .jd-plan-chip.pro{background:#2b6a4c;border-color:#7fd1a8}
+.mx-modal{--plan-line:#6a4fb5;--plan-on:#14c98d}.gx-modal{--plan-line:#d8c9a8;--plan-on:#2b6a4c}
+
+[data-pro-lock][hidden]{display:none!important}
+
+.jd-lang-app{font:700 .78rem/1 system-ui,sans-serif;min-height:36px;min-width:44px;padding:.35rem .7rem;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.mx-top .jd-lang-app{color:var(--cyan,#3ff)}.gx-top .jd-lang-app{color:#fff}.mx-top .jd-lang-app:hover,.gx-top .jd-lang-app:hover{filter:brightness(1.15)}

@@ -1,0 +1,103 @@
+/* Gestor Juchari: libro contable en papel crema, tinta azul y sello rojo. Acotado a .gx y .gx-modal. */
+body[data-app="gestor"]{background:#efe6d2;padding-bottom:0}
+.gx,.gx-modal{--paper:#efe6d2;--sheet:#fffaf0;--ink:#2a2118;--mute:#6a5b49;--rule:#d8c9a8;--blue:#1f3a5f;--red:#a8321f;--green:#2b6a4c;--gold:#b07b1c;
+  --f-serif:"Fraunces","Georgia","Times New Roman",serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+.gx{min-height:100vh;background:var(--paper);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;
+  background-image:repeating-linear-gradient(transparent 0 31px,rgba(31,58,95,.07) 31px 32px);
+  --bs-body-color:var(--ink);--bs-body-bg:var(--paper);--bs-border-color:var(--rule);--bs-secondary-color:var(--mute);--bs-table-bg:transparent;--bs-table-color:var(--ink);--bs-table-border-color:var(--rule);--bs-table-hover-bg:rgba(31,58,95,.05)}
+.gx h1,.gx h2{font-family:var(--f-serif);color:var(--blue);letter-spacing:-.01em;margin:0}
+.gx h1{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:700}
+.gx h2{font-size:1.15rem;font-weight:700;margin-bottom:.8rem}
+.gx p{max-width:none}
+.gx a{color:var(--blue)}
+.gx :focus-visible,.gx-modal :focus-visible{outline:3px solid var(--red)!important;outline-offset:2px}
+.gx-sub{color:var(--mute);margin:.2rem 0 1.1rem}
+.gx-help{font-size:.85rem;color:var(--mute)}
+.gx-err,.gx-modal .gx-err{color:var(--red);font-size:.85rem;margin:.3rem 0 0}.gx-err:empty{display:none}
+
+.gx-top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.8rem max(16px,env(safe-area-inset-left));background:var(--blue);color:#fff;border-bottom:4px double var(--gold)}
+.gx-back,.gx .gx-back{background:transparent;color:#fff;border:2px solid #e9dcb8;border-radius:4px;font-weight:600;min-height:40px;display:inline-flex;align-items:center;text-decoration:none}
+.gx-back:hover{background:#fff;color:var(--blue)}
+.gx-brand{display:flex;align-items:center;gap:.7rem}
+.gx-brand b{display:block;font:700 1.25rem var(--f-serif)}.gx-brand small{color:#d8cfb6}
+.gx-seal{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid #e9dcb8;font:700 1.4rem var(--f-serif);color:#e9dcb8;transform:rotate(-6deg)}
+
+.gx-shell{display:grid;grid-template-columns:1fr;max-width:78rem;margin-inline:auto}
+.gx-nav{display:flex;gap:.3rem;overflow-x:auto;padding:.6rem max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--rule);background:var(--sheet);position:sticky;top:0;z-index:5;scrollbar-width:thin}
+.gx-nav button{flex:0 0 auto;font:600 .9rem "Public Sans",sans-serif;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:.6rem .8rem;min-height:44px;white-space:nowrap}
+.gx-nav button:hover{color:var(--blue)}
+.gx-nav button.on{color:var(--blue);border-bottom-color:var(--red)}
+.gx-n{font:500 .72rem var(--f-mono);background:var(--paper);border:1px solid var(--rule);border-radius:99px;padding:.05rem .45rem;margin-left:.25rem}.gx-n:empty{display:none}
+.gx-main{padding:1.4rem max(16px,env(safe-area-inset-left)) 3rem}
+
+.gx-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.2rem}
+.gx-acts,.gx-table .acts{display:flex;gap:.4rem;flex-wrap:wrap}
+.gx-sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:1.1rem;box-shadow:0 1px 0 #fff inset,3px 3px 0 rgba(42,33,24,.08)}
+.gx-sheet.p-0{padding:0}
+.gx-tools{display:grid;grid-template-columns:1fr;gap:.6rem;margin-bottom:.9rem}
+
+/* botones y campos */
+.gx .gx-btn,.gx-modal .gx-btn{--bs-btn-focus-box-shadow:none;background:var(--blue);color:#fff;border:2px solid var(--blue);border-radius:4px;font-weight:600;min-height:44px;padding:.5rem 1rem;transition:background .15s,transform .15s}
+.gx .gx-btn:hover,.gx-modal .gx-btn:hover{background:#15304f;color:#fff;transform:translateY(-1px)}
+.gx .gx-btn.btn-sm,.gx-modal .gx-btn.btn-sm{min-height:36px;padding:.25rem .7rem;font-size:.85rem}
+.gx .gx-btn.ghost,.gx-modal .gx-btn.ghost{background:transparent;color:var(--blue)}.gx .gx-btn.ghost:hover,.gx-modal .gx-btn.ghost:hover{background:var(--blue);color:#fff}
+.gx .gx-btn.danger,.gx-modal .gx-btn.danger{background:transparent;color:var(--red);border-color:var(--red)}.gx .gx-btn.danger:hover,.gx-modal .gx-btn.danger:hover{background:var(--red);color:#fff}
+.gx .form-control,.gx .form-select,.gx-modal .form-control,.gx-modal .form-select{background-color:#fff;color:var(--ink);border:2px solid var(--rule);border-radius:4px;min-height:44px}
+.gx .form-control:focus,.gx .form-select:focus,.gx-modal .form-control:focus,.gx-modal .form-select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,58,95,.18);background-color:#fff;color:var(--ink)}
+.gx .form-control.is-invalid,.gx-modal .form-control.is-invalid,.gx-modal .form-select.is-invalid,.gx .form-select.is-invalid{border-color:var(--red);background-image:none}
+.gx .form-label,.gx-modal .form-label{font:600 .78rem "Public Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+
+/* tabla tipo libro mayor */
+.gx-table{margin:0;--bs-table-bg:transparent}
+.gx-table thead th{background:var(--blue);color:#fff;font:600 .78rem "Public Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;border:0;white-space:nowrap;position:sticky;top:0}
+.gx-table thead button{all:unset;cursor:pointer;display:inline-flex;gap:.35rem;align-items:center;min-height:28px}
+.gx-table thead button::after{content:attr(data-on);font-size:.7rem;color:#e9dcb8}
+.gx-table thead button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gx-table tbody th,.gx-table tbody td{vertical-align:middle;border-bottom:1px solid var(--rule);padding:.7rem .75rem;font-weight:400;background:transparent}
+.gx-table tbody tr:nth-child(even) th,.gx-table tbody tr:nth-child(even) td{background:rgba(216,201,168,.18)}
+.gx-table tbody th b{display:block;font-weight:600}.gx-table small{display:block;color:var(--mute);font-size:.8rem}
+.gx-table .num{text-align:right}.gx-table .acts{justify-content:flex-end}
+.gx-table tbody tr:hover th,.gx-table tbody tr:hover td{background:rgba(31,58,95,.06)}
+.gx-empty{color:var(--mute);text-align:center;padding:1.6rem!important;list-style:none}
+.table-responsive{border-radius:6px}
+
+/* sellos de estado: como sello de tinta */
+.gx-stamp{display:inline-block;font:700 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border:2px solid currentColor;border-radius:3px;padding:.1rem .45rem;transform:rotate(-2deg);white-space:nowrap}
+.gx-stamp.activo{color:var(--green)}.gx-stamp.prospecto{color:var(--gold)}.gx-stamp.pausa{color:var(--blue)}.gx-stamp.inactivo{color:var(--mute)}
+
+/* resumen */
+.gx-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.gx-kpi{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--blue);border-radius:6px;padding:.9rem;display:grid;gap:.1rem}
+.gx-kpi:nth-child(2){border-top-color:var(--green)}.gx-kpi:nth-child(3){border-top-color:var(--gold)}.gx-kpi:nth-child(4){border-top-color:var(--red)}
+.gx-kpi span{font:600 .75rem "Public Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.gx-kpi b{font-size:clamp(1.4rem,4vw,2rem);color:var(--ink);font-weight:600}.gx-kpi small{color:var(--mute)}
+.gx-bar{display:grid;grid-template-columns:6rem 1fr 2rem;gap:.7rem;align-items:center;margin-bottom:.6rem}
+.gx-track{height:14px;background:var(--paper);border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.gx-track i{display:block;height:100%;background:var(--blue);animation:gxgrow .8s ease-out both;transform-origin:left}
+.gx-track i.activo{background:var(--green)}.gx-track i.prospecto{background:var(--gold)}.gx-track i.inactivo{background:var(--mute)}
+@keyframes gxgrow{from{transform:scaleX(0)}}
+.gx-log{list-style:none;margin:0;padding:0;display:grid}
+.gx-log li{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;padding:.7rem 0;border-bottom:1px dashed var(--rule);align-items:start}
+.gx-sheet.gx-log{padding:.4rem 1.1rem}
+.gx-log p{margin:.1rem 0;color:var(--ink)}.gx-log small{color:var(--mute)}
+.gx-kind{font:700 .68rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--blue);color:var(--blue);padding:.15rem .4rem;border-radius:3px;min-width:4.6rem;text-align:center}
+.gx-kind.pago{color:var(--green);border-color:var(--green)}.gx-kind.llamada{color:#8a5d0c;border-color:#8a5d0c}.gx-kind.visita{color:var(--red);border-color:var(--red)}
+.gx-drop{border:2px dashed var(--rule);transition:border-color .2s,background .2s}.gx-drop.over{border-color:var(--blue);background:#f6efd9}
+.gx-quota .progress{--bs-progress-bg:var(--paper);--bs-progress-bar-bg:var(--green);--bs-progress-height:12px;--bs-progress-border-radius:2px;border:1px solid var(--rule)}
+
+/* modales (fuera de .gx) */
+.gx-modal .modal-content{background:var(--sheet);color:var(--ink);border:2px solid var(--blue);border-radius:6px}
+.gx-modal .modal-header{border-bottom:3px double var(--gold)}.gx-modal .modal-footer{border-top:1px solid var(--rule)}
+.gx-modal .modal-title{font-family:var(--f-serif);color:var(--blue);font-weight:700}
+
+@media (min-width:768px){.gx-tools{grid-template-columns:1fr 16rem}.gx-kpis{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:992px){.gx-shell{grid-template-columns:13rem 1fr}.gx-nav{flex-direction:column;overflow:visible;border-bottom:0;border-right:1px solid var(--rule);padding:1.2rem .8rem;top:0;align-self:start;min-height:calc(100vh - 4.5rem)}
+  .gx-nav button{text-align:left;border-bottom:0;border-left:4px solid transparent;display:flex;justify-content:space-between;align-items:center}.gx-nav button.on{border-left-color:var(--red);background:var(--paper)}}
+@media (max-width:575px){.gx-log li{grid-template-columns:1fr}.gx-bar{grid-template-columns:5rem 1fr 1.6rem}}
+@media (prefers-reduced-motion:reduce){.gx *{animation:none!important;transition:none!important}}
+.gx-table tbody th{font:400 .95rem "Public Sans",system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);white-space:normal}
+.gx-table tbody th b{font:600 .95rem "Public Sans",system-ui,sans-serif;color:var(--ink)}
+.gx-table tbody small{font:400 .8rem "Public Sans",system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--mute)}
+.gx-table td.num,.gx-table td.mono{font-family:var(--f-mono);font-size:.9rem}
+/* TEMPORAL hasta terminar la etapa del Gestor */
+.gx [data-gx-tab="finanzas"],.gx [data-gx-tab="inventario"],.gx [data-gx-tab="proveedores"],.gx [data-gx-tab="calendario"]{display:none!important}

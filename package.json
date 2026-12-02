@@ -1,0 +1,14 @@
+{
+  "name": "juchari-digital",
+  "version": "1.0.0",
+  "description": "PWA de Juchari Digital (Morelia, Michoacán) con dos apps de demostración: Neón Beat y Gestor Juchari. Proyecto académico UTM.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node tools/check-site.cjs",
+    "test": "node tests/pwa.cjs && node tests/features.cjs",
+    "icons": "node tools/make-icons.cjs"
+  },
+  "devDependencies": { "axe-core": "^4.14.1", "playwright": "^1.48.0" }
+}
